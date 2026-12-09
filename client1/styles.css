@@ -649,7 +649,7 @@ body {
   }
 
   .contact-card {
-    padding: 30px 19px 22px;
+    padding: 0px 19px 22px;
     /* Reduces card inner spacing on narrow phones */
   }
 
