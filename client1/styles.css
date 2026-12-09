@@ -1,0 +1,691 @@
+
+
+.extra-link {
+  min-height: 52px;
+  /* Extra button height */
+  padding: 12px 16px;
+  /* Extra button inner spacing */
+  display: flex;
+  /* Aligns icon, label and arrow */
+  align-items: center;
+  /* Vertically centers contents */
+  gap: 12px;
+  /* Space between icon and text */
+  border: 1px solid var(--border-color);
+  /* Extra button outline */
+  border-radius: var(--button-radius);
+  /* Extra button corner roundness */
+  background: #ffffff;
+  /* Extra button background */
+  color: var(--primary-color);
+  /* Extra button text color */
+  text-decoration: none;
+  /* Removes link underline */
+  font-size: 13px;
+  /* Extra button text size */
+  font-weight: 600;
+  /* Extra button text thickness */
+  transition: background 180ms ease, transform 180ms ease;
+  /* Smooth hover effect */
+}
+
+.extra-link:hover {
+  transform: translateY(-2px);
+  /* Small lift on hover */
+  background: var(--secondary-light);
+  /* Soft accent hover color */
+}
+
+/* ==========================================================
+   6. LOCATION AND SAVE CONTACT ACTIONS
+   ========================================================== */
+
+/*==========================================================
+   1. QUICK CUSTOMIZATION — EDIT THESE COLORS FIRST
+   Every color has a clear name so you know what it controls.
+   ========================================================== */
+
+:root {
+  --page-background: #ffffff;
+  /* Color behind the card, across the whole page */
+  --card-background: #ffffff;
+  /* Main card background */
+  --primary-color: #000000;
+  /* Main accent: logo background, headings and key details */
+  --primary-dark: #222222;
+  /* Darker accent: hover states and strong text */
+  --secondary-color: #000000;
+  /* Soft purple: decorative shapes and small accents */
+  --secondary-light: #ffffff;
+  /* Pale purple: social button backgrounds */
+  --button-background: #000000;
+  /* Background of social buttons */
+  --button-hover: #222222;
+  /* Social button background when hovered */
+  --button-text: #ffffff;
+  /* Text color inside social buttons */
+  --body-text: #333333;
+  /* Description and secondary text */
+  --muted-text: #777777;
+  /* Small labels and footer text */
+  --border-color: #dddddd;
+  /* Fine borders and separators */
+  --white: #ffffff;
+  /* Pure white for icons and contrast */
+  --location-background: #000000;
+  /* Location button background */
+  --location-text: #ffffff;
+  /* Location button text and icon */
+  --save-background: #ffffff;
+  /* Save-contact button background */
+  --save-text: #000;
+  /* Save-contact button text and icon */
+  --shadow-color: rgba(0, 0, 0, 0.10);
+  /* Shadow tint under the card */
+
+  /* Typography: change these names to use other installed or web fonts */
+  --heading-font: "Playfair Display", Georgia, serif;
+  /* Name and elegant headings */
+  --body-font: "DM Sans", Arial, sans-serif;
+  /* Buttons, descriptions and general text */
+
+  /* Shape settings: adjust these to change the overall style */
+  --card-radius: 30px;
+  /* Roundness of the main card corners */
+  --button-radius: 17px;
+  /* Roundness of social and action buttons */
+  --card-width: 440px;
+  /* Maximum width of the card on large screens */
+  --button-gap: 12px;
+  /* Space between social buttons */
+}
+
+/* ==========================================================
+   2. GENERAL PAGE
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+  /* Includes padding and borders inside element width */
+}
+
+body {
+  margin: 0;
+  /* Removes browser's default outer spacing */
+  min-height: 100vh;
+  /* Makes the page at least as tall as the screen */
+  padding: 38px 18px;
+  /* Space around the card */
+  display: grid;
+  /* Enables easy centering */
+  place-items: center;
+  /* Centers the card horizontally and vertically */
+  background: var(--page-background);
+  /* Whole-page background color */
+  color: var(--primary-color);
+  /* Default text color */
+  font-family: var(--body-font);
+  /* Default font for the page */
+}
+
+.page-shell {
+  width: 100%;
+  /* Uses the available screen width */
+  max-width: 560px;
+  /* Prevents the outer wrapper from becoming too wide */
+}
+
+.contact-card {
+  position: relative;
+  /* Allows the decorative top shape to sit inside the card */
+  width: 100%;
+  /* Card fills the wrapper */
+  max-width: var(--card-width);
+  /* Main card width: edit --card-width above */
+  margin: 0 auto;
+  /* Centers the card */
+  padding: 0px 30px 25px;
+  /* Inner spacing: top, sides, bottom */
+  overflow: hidden;
+  /* Keeps decorative shapes inside rounded corners */
+  border: 1px solid var(--border-color);
+  /* Thin outline around the card */
+  border-radius: var(--card-radius);
+  /* Main card corner roundness */
+  background: var(--card-background);
+  /* Main card color */
+  box-shadow: 0 24px 70px var(--shadow-color);
+  /* Soft shadow below the card */
+  isolation: isolate;
+  /* Keeps decorative layers behind content */
+}
+
+.top-decoration {
+  display: none;
+  position: absolute;
+  /* Positions the decoration independently */
+  z-index: -1;
+  /* Places it behind the card content */
+  top: -125px;
+  /* Moves the shape partly outside the card */
+  right: -90px;
+  /* Moves the shape toward the top-right corner */
+  width: 290px;
+  /* Decoration width */
+  height: 230px;
+  /* Decoration height */
+  border-radius: 48% 52% 62% 38%;
+  /* Organic, creative shape */
+  background: var(--secondary-light);
+  /* Decorative shape color */
+  transform: rotate(-18deg);
+  /* Slightly tilts the shape */
+  opacity: 0.9;
+  /* Softens the decoration */
+}
+
+/* ==========================================================
+   3. LOGO AND PROFILE NAME
+   ========================================================== */
+
+.profile-header {
+  position: relative;
+  /* Keeps the profile above the decoration */
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  /* Centers logo and text */
+  background: #000000;
+  color: #ffffff;
+  margin: 0 -30px 0px;
+  padding: 15px 15px 50px;
+  min-height: auto;
+  border-radius: 29px 29px 0 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.logo-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Logo container width */
+  max-width: 270px;
+  height: auto;
+  /* Logo container height */
+  margin: 0 auto;
+  /* Centers logo and adds space below it */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.logo-placeholder {
+  color: var(--white);
+  /* Logo letter color */
+  font-family: var(--heading-font);
+  /* Logo letter font */
+  font-size: 42px;
+  /* Logo letter size */
+  line-height: 1;
+  /* Prevents extra vertical space */
+}
+
+/* If you use an image logo, add class="logo-image" to the img element */
+.logo-image {
+  display: block;
+  width: 100%;
+  /* Image fills logo frame width */
+  height: auto;
+  /* Image fills logo frame height */
+  object-fit: contain;
+  /* Crops image without stretching it */
+}
+
+/* White wave at the bottom */
+.header-wave {
+  position: absolute;
+  z-index: 1;
+
+  bottom: -5px;
+  left: -1px;
+
+  width: calc(100% + 2px);
+  height: 90px;
+
+  display: block;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: none;
+  margin: 0 0 9px;
+  /* Space below the small label */
+  color: var(--muted-text);
+  /* Small label color */
+  font-size: 10px;
+  /* Small label size */
+  font-weight: 700;
+  /* Makes the label stand out */
+  letter-spacing: 3px;
+  /* Spacing between label letters */
+}
+
+.profile-name {
+  display: none;
+  margin: 0;
+  /* Removes default heading margin */
+  color: var(--primary-color);
+  /* Main name color */
+  font-family: var(--heading-font);
+  /* Elegant heading font */
+  font-size: clamp(32px, 8vw, 43px);
+  /* Responsive name size */
+  font-weight: 600;
+  /* Name thickness */
+  line-height: 1.15;
+  /* Space between lines if name wraps */
+  overflow-wrap: anywhere;
+  /* Prevents very long names from breaking layout */
+}
+
+.profile-description {
+  display: none;
+  max-width: 290px;
+  /* Keeps the description readable */
+  margin: 12px auto 0;
+  /* Space above and center alignment */
+  color: var(--body-text);
+  /* Description color */
+  font-size: 13px;
+  /* Description size */
+  line-height: 1.7;
+  /* Comfortable line spacing */
+}
+
+/* ==========================================================
+   4. SOCIAL BUTTONS
+   ========================================================== */
+
+.social-section {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  padding: 5px 18px 5px;
+  /* Space between profile and social links */
+}
+
+.section-heading {
+  display: flex;
+  /* Places label between two lines */
+  align-items: center;
+  /* Vertically centers label and lines */
+  gap: 12px;
+  /* Space around the label */
+  margin-bottom: 15px;
+  /* Space before social buttons */
+  color: var(--muted-text);
+  /* Section label color */
+  font-size: 9px;
+  /* Section label size */
+  font-weight: 700;
+  /* Section label thickness */
+  letter-spacing: 2px;
+  /* Section label letter spacing */
+}
+
+.section-line {
+  height: 1px;
+  /* Thin separator line */
+  flex: 1;
+  /* Makes each line fill available space */
+  background: var(--border-color);
+  /* Separator line color */
+}
+
+.social-grid {
+  display: grid;
+  /* Creates a flexible button grid */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two buttons per row */
+  gap: var(--button-gap);
+  /* Space between social buttons */
+}
+
+.social-button {
+  min-width: 0;
+  /* Allows long names to shrink instead of overflow */
+  min-height: 58px;
+  /* Social button height */
+  padding: 10px 13px;
+  /* Space inside social button */
+  display: flex;
+  /* Places icon and label side by side */
+  align-items: center;
+  /* Vertically centers icon and label */
+  gap: 10px;
+  /* Space between icon and label */
+  border: 1px solid var(--border-color);
+  /* Social button outline */
+  border-radius: var(--button-radius);
+  /* Social button corner roundness */
+  background: var(--button-background);
+  /* Social button background color */
+  color: var(--button-text);
+  /* Social button text color */
+  text-decoration: none;
+  /* Removes underline from links */
+  font-size: 12px;
+  /* Social button label size */
+  font-weight: 600;
+  /* Social button label thickness */
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+  /* Smooth hover effect */
+}
+
+.social-button:hover {
+  transform: translateY(-3px);
+  /* Lifts button slightly on hover */
+  border-color: var(--secondary-color);
+  /* Changes outline on hover */
+  background: var(--button-hover);
+  /* Changes button background on hover */
+}
+
+.social-button:focus-visible,
+.action-button:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  /* Visible keyboard focus ring */
+  outline-offset: 3px;
+  /* Space between button and focus ring */
+}
+
+.social-icon {
+  width: 22px;
+  /* Vector icon width */
+  height: 22px;
+  /* Vector icon height */
+  flex: 0 0 22px;
+  /* Prevents icon from shrinking */
+  display: grid;
+  /* Centers SVG */
+  place-items: center;
+  /* Centers SVG */
+  color: var(--button-text);
+  /* Social icon color */
+}
+
+.social-icon svg,
+.action-icon svg {
+  width: 100%;
+  /* SVG fills its icon wrapper */
+  height: 100%;
+  /* SVG fills its icon wrapper */
+  display: block;
+  /* Removes inline SVG baseline gap */
+}
+
+.social-label {
+  overflow: hidden;
+  /* Prevents long labels from overflowing */
+  text-overflow: ellipsis;
+  /* Shows dots if label is too long */
+  white-space: nowrap;
+  /* Keeps label on one line */
+}
+
+/* ==========================================================
+   5. OPTIONAL EXTRA BUTTONS
+   ========================================================== */
+
+.extra-section:empty {
+  display: none;
+  /* Hides the extra section if no extra links exist */
+}
+
+#extraButtons {
+  display: grid;
+  /* Stacks extra buttons */
+  gap: 10px;
+  /* Space between extra buttons */
+  margin-top: 13px;
+  /* Space above extra buttons */
+}
+.action-section {
+  display: grid;
+  /* Stacks location and save-contact buttons */
+  gap: 11px;
+  /* Space between action buttons */
+  margin-top: 0px;
+  /* Space above action buttons */
+}
+
+.action-button {
+  width: 100%;
+  /* Fills the card width */
+  min-height: 68px;
+  /* Action button height */
+  padding: 13px 16px;
+  /* Space inside action button */
+  display: flex;
+  /* Aligns icon, text and arrow */
+  align-items: center;
+  /* Vertically centers button contents */
+  gap: 13px;
+  /* Space between icon and text */
+  border: 1px solid transparent;
+  /* Keeps dimensions consistent */
+  border-radius: var(--button-radius);
+  /* Action button corner roundness */
+  text-align: left;
+  /* Aligns button text to the left */
+  text-decoration: none;
+  /* Removes underline from location link */
+  cursor: pointer;
+  /* Shows clickable cursor */
+  font-family: var(--body-font);
+  /* Uses the selected body font */
+  transition: transform 180ms ease, filter 180ms ease;
+  /* Smooth interaction */
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  /* Lifts action button on hover */
+  filter: brightness(1.04);
+  /* Slightly brightens button on hover */
+}
+
+.location-button {
+  background: var(--location-background);
+  /* Location button background color */
+  color: var(--location-text);
+  /* Location button text and icon color */
+}
+
+.save-button {
+  border-color: var(--border-color);
+  /* Save button outline color */
+  background: var(--save-background);
+  /* Save button background color */
+  color: var(--save-text);
+  /* Save button text and icon color */
+}
+
+.action-icon {
+  width: 25px;
+  /* Action icon width */
+  height: 25px;
+  /* Action icon height */
+  flex: 0 0 25px;
+  /* Prevents icon from shrinking */
+  display: grid;
+  /* Centers SVG icon */
+  place-items: center;
+  /* Centers SVG icon */
+}
+
+.action-copy {
+  flex: 1;
+  /* Uses remaining space between icon and arrow */
+  display: grid;
+  /* Places title above subtitle */
+  gap: 3px;
+  /* Space between title and subtitle */
+}
+
+.action-copy strong {
+  font-size: 13px;
+  /* Action button title size */
+  font-weight: 700;
+  /* Action button title thickness */
+}
+
+.action-copy small {
+  font-size: 10px;
+  /* Action button subtitle size */
+  opacity: 0.72;
+  /* Softens subtitle */
+}
+
+.action-arrow {
+  font-size: 19px;
+  /* Arrow size */
+  line-height: 1;
+  /* Keeps arrow vertically centered */
+  opacity: 0.8;
+  /* Softens arrow */
+}
+
+/* ==========================================================
+   7. FOOTER AND SMALL SCREEN ADJUSTMENTS
+   ========================================================== */
+
+.card-footer {
+  margin-top: 25px;
+  /* Space above footer */
+  padding-top: 17px;
+  /* Space inside footer above text */
+  display: flex;
+  /* Places footer text and symbol on one line */
+  align-items: center;
+  /* Vertically centers footer */
+  justify-content: center;
+  /* Centers footer contents */
+  gap: 8px;
+  /* Space between footer text and symbol */
+  border-top: 1px solid var(--border-color);
+  /* Fine divider above footer */
+  color: var(--muted-text);
+  /* Footer text color */
+  font-size: 10px;
+  /* Footer text size */
+  letter-spacing: 0.3px;
+}
+
+/* Narumi branding link in the footer */
+.card-footer a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Narumi link in the outside promotional text */
+.outside-note a {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.outside-note a:hover {
+  text-decoration: underline;
+}
+.footer-sparkle {
+  color: var(--secondary-color);
+  /* Decorative sparkle color */
+  font-size: 14px;
+  /* Decorative sparkle size */
+}
+
+.outside-note {
+  margin: 18px 0 0;
+  /* Space above note */
+  color: var(--muted-text);
+  /* Note color */
+  text-align: center;
+  /* Centers note */
+  font-size: 10px;
+  /* Note size */
+  letter-spacing: 0.5px;
+  /* Note letter spacing */
+}
+
+/* Narumi branding link */
+.card-footer a,
+.outside-note a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-footer a:hover,
+.outside-note a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 11px;
+    /* Reduces outside spacing on narrow phones */
+  }
+
+  .contact-card {
+    padding: 30px 19px 22px;
+    /* Reduces card inner spacing on narrow phones */
+  }
+
+  .social-button {
+    padding: 9px 10px;
+    /* Makes social buttons fit narrow screens */
+    gap: 7px;
+    /* Reduces icon-to-label gap */
+    font-size: 11px;
+    /* Slightly smaller social label */
+  }
+  .profile-header {
+        margin-left: -20px;
+        margin-right: -20px;
+        margin-bottom: 5px;
+        padding: 15px 25px 70px;
+        min-height: 0;
+    }
+
+    .logo-frame {
+        max-width: 300px;
+    }
+
+    .header-wave {
+        height: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    /* Avoids forced smooth scrolling */
+    transition-duration: 0.01ms !important;
+    /* Reduces motion for accessibility */
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Text encoding: supports accents and international characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Makes the page fit phones and tablets -->
+    <meta name="theme-color" content="#f5f1eb" />
+    <!-- Browser toolbar color on supported phones -->
+    <meta name="description" content="A simple digital contact card." />
+    <!-- Short description for search and sharing -->
+    <title>Your Name | Contact Card</title>
+    <!-- Browser tab title: change this for each client -->
+     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Speeds up Google Fonts connection -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Speeds up Google Fonts connection -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Optional fonts: replace here if desired -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Main design file: colors, layout, buttons and responsive rules -->
+  </head>
+  <body>
+    <main class="page-shell">
+      <!-- Main page wrapper: controls the overall width and page spacing -->
+      <section class="contact-card" aria-label="Digital contact card">
+        <!-- The visible contact card -->
+        <div class="top-decoration" aria-hidden="true"></div>
+        <!-- Decorative color shape at the top -->
+
+        <header class="profile-header">
+          <!-- Logo and name area -->
+          <div class="logo-frame">
+            <img
+              src="assets/print-wave-logo.webp.png"
+              alt="Print Wave Sérigraphie"
+              class="logo-image"
+            />
+          </div>
+          <svg
+            class="header-wave"
+            viewBox="0 0 1000 160"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 65
+             C150 -5 220 115 480 125
+             C720 135 850 45 1000 -5
+             L1000 160 L0 160 Z"
+              fill="#ffffff"
+            />
+          </svg>
+          <p class="eyebrow" id="profileTagline">LET'S CONNECT</p>
+          <!-- Small text above the name -->
+          <h1 class="profile-name" id="profileName">Your Name</h1>
+          <!-- Main display name: edit in script.js -->
+          <p class="profile-description" id="profileDescription">
+            A little introduction goes here.
+          </p>
+          <!-- Short bio under the name -->
+        </header>
+
+        <section class="social-section" aria-label="Social links">
+          <!-- Social buttons are inserted here by script.js -->
+          <div class="section-heading">
+            <span class="section-line"></span>
+            <!-- Decorative line before heading -->
+            <span>FIND ME ONLINE</span>
+            <!-- Small section label -->
+            <span class="section-line"></span>
+            <!-- Decorative line after heading -->
+          </div>
+          <div class="social-grid" id="socialButtons"></div>
+          <!-- JavaScript creates one button for every social link -->
+        </section>
+
+        <section
+          class="extra-section"
+          id="extraSection"
+          aria-label="Other links"
+        >
+          <!-- Optional extra buttons -->
+          <div id="extraButtons"></div>
+          <!-- JavaScript inserts optional buttons here -->
+        </section>
+
+        <section class="action-section" aria-label="Contact actions">
+          <!-- Location and save-contact actions -->
+          <a
+            class="action-button location-button"
+            id="locationButton"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            <!-- Location button: URL is set in script.js -->
+            <span class="action-icon" data-icon="pin"></span>
+            <!-- Vector location icon -->
+            <span class="action-copy"
+              ><strong id="locationTitle">My Location</strong
+              ><small id="locationSubtitle">Come say hello</small></span
+            >
+            <!-- Button title and subtitle -->
+            <span class="action-arrow" aria-hidden="true">↗</span>
+            <!-- Small arrow decoration -->
+          </a>
+          <button
+            class="action-button save-button"
+            id="saveContactButton"
+            type="button"
+          >
+            <!-- Creates and downloads a vCard contact file -->
+            <span class="action-icon" data-icon="contact"></span>
+            <!-- Vector contact icon -->
+            <span class="action-copy"
+              ><strong>Save Contact</strong
+              ><small>Add my details to your contacts</small></span
+            >
+            <!-- Save-contact text -->
+            <span class="action-arrow" aria-hidden="true">↓</span>
+            <!-- Download arrow decoration -->
+          </button>
+        </section>
+
+        <footer class="card-footer">
+          <span id="footerText">
+            Made by
+            <a
+              href="https://narumi-site.pages.dev/narumi-cart/"
+              target="_blank"
+              rel="noopener"
+            >
+              Narumi
+            </a>
+          </span>
+          <span class="footer-sparkle" aria-hidden="true">✳</span>
+        </footer>
+      </section>
+      <p class="outside-note">
+        Want your own digital card? Discover
+        <a
+          href="https://narumi-site.pages.dev"
+          target="_blank"
+          rel="noopener"
+        >
+          Narumi </a
+        >.
+      </p>
+      <!-- Text outside the card -->
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Profile details, button lists, icons and save-contact behavior -->
+  </body>
+</html>
