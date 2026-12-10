@@ -316,7 +316,7 @@ body {
   position: relative;
   z-index: 2;
   background: #ffffff;
-  padding: 5px 18px 5px;
+  padding: 0px 0px 0px;
   /* Space between profile and social links */
 }
 
@@ -360,7 +360,7 @@ body {
 .social-button {
   min-width: 0;
   /* Allows long names to shrink instead of overflow */
-  min-height: 58px;
+  min-height: 65px;
   /* Social button height */
   padding: 10px 13px;
   /* Space inside social button */
@@ -654,11 +654,12 @@ body {
   }
 
   .social-button {
-    padding: 9px 10px;
+    min-height: 76px;
+    padding: 12px 12px;
     /* Makes social buttons fit narrow screens */
-    gap: 7px;
+    gap: 9px;
     /* Reduces icon-to-label gap */
-    font-size: 11px;
+    font-size: 12px;
     /* Slightly smaller social label */
   }
   .profile-header {
