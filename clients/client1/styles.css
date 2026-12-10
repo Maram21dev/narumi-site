@@ -360,7 +360,7 @@ body {
 .social-button {
   min-width: 0;
   /* Allows long names to shrink instead of overflow */
-  min-height: 65px;
+  min-height: 58px;
   /* Social button height */
   padding: 10px 13px;
   /* Space inside social button */
@@ -654,8 +654,8 @@ body {
   }
 
   .social-button {
-    min-height: 76px;
-    padding: 12px 12px;
+    min-height: 58px;
+    padding: 10px 13px;
     /* Makes social buttons fit narrow screens */
     gap: 9px;
     /* Reduces icon-to-label gap */
